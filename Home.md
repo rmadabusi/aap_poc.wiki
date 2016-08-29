@@ -50,9 +50,55 @@
         |pet_clan_service|2003|elasticsearch|
         |kibana|5601|elasticsearch|
         |elasticsearch|9200,9300|-|
+
+* List of URLs to access application,  
+   **App:**
+
+        - http://<ip>/
     
+    **API Gateway:**
 
+        - http://<ip>:3000/pets/colors/1,2
 
+        - http://<ip>:3000/pets/families/1
+    
+    **Micro-services:**
+
+    Helper services are available in all micro-services,
+
+        - http://<ip>:<port>/aap/status - Provide health of both running service and database
+
+        - http://<ip>:<port>/aap/health - Provide health of running service
+
+        - http://<ip>:<port>/aap/metrics - Provide metrics details in current API
+
+        - http://<ip>:<port>/aap/mappings - Provide available web services in current API
+
+    
+    **Usagemetric:**
+
+        - http://<ip>:2000/aap/pets/usagemetrics [POST]
+
+    **Pet Family:**
+
+        - http://<ip>:2001/aap/pets/families/1,2
+
+    **Pet Color:**
+
+        - http://<ip>:2002/aap/pets/colors/1,2
+
+    **Pet Clan:**
+
+        - http://<ip>:2003/aap/pets/clans/1,2
+    
+    **ElasticSearch:**
+
+        - http://<ip>:9200/metadata/_search?q=*: *
+    **Kibana:**
+
+        - http://<ip>:5601
+         
+    **Note:** \<ip\> - host where docker's containers is running. Above setup used in Ubuntu:14.04 as base
 
 
 
