@@ -15,5 +15,46 @@
 [Docker Files](https://github.com/rmadabusi/aap_poc/tree/master/utilities/docker)
 * Instructions to build dockers are as follows:
 
+    The following steps needs to be followed to build, and deploy containers.
+	
+        1. Git Clone the source from Git.
+		
+        2. Run a shell script.
+		
+        3. Afterwards start the integration tests.
+		
+        
+    1. Git Clone:
+        For getting the source code from Git use the below url.
+
+        Url: git clone https://github.com/rmadabusi/aap_poc
+    2. Run a shell script:
+        After getting the code to your local, there will be a shell script named as aap_driver.sh in the root directory to start execution,
+        
+        Run Command: sh aap_driver.sh
+        
+        Script Description:
+        - This script will install the pre-requistic packages needed to run continous integration.(Docker, Ant, Java).
+        - This script will build all the modules source code, create distribution and integrate them in the Docker container.
+        - This also contains an automation process to Start the Stopped process or restart a process if already in Running state.
+        - This script contains a built-in sricpt named docker.sh with the help of this docker script the deployment and integration mechanisms will take place as part of the contineous integration.
+        - The list of containers will be deployed and running,
+            
+        |Containers|Ports|Linking Containers|
+        | ------------- |:-------------:| -----:|
+        |app|80|api_gateway|
+        |api_gateway|3000|pet_family_service, pet_color_service, pet_usagemetric_service, pet_clan_service|
+        |pet_usagemetric_service|2000|elasticsearch|
+        |pet_family_service|2001|elasticsearch|
+        |pet_color_service|2002|elasticsearch|
+        |pet_clan_service|2003|elasticsearch|
+        |kibana|5601|elasticsearch|
+        |elasticsearch|9200,9300|-|
+    
+
+
+
+
+
 
 
